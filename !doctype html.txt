@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Simple Editable Page</title>
+
+  <!-- Tiny, easy-to-change styles: edit colors and spacing here -->
+  <style>
+    :root {
+      --bg: #ffffff;
+      --fg: #111111;
+      --muted: #555555;
+      --accent: #0077cc;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 16px;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+      color: var(--fg);
+      background: var(--bg);
+      line-height: 1.5;
+    }
+    header { margin-bottom: 12px; }
+    .lead { color: var(--muted); margin-top: 4px; }
+    #content { max-width: 700px; }
+    button {
+      padding: 8px 12px;
+      border: 1px solid #888;
+      background: #f5f5f5;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    input[type="text"] { padding: 6px; border: 1px solid #ccc; border-radius: 4px; }
+    footer { margin-top: 20px; color: var(--muted); font-size: 90%; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Simple Page</h1>
+    <p class="lead">Single-file HTML that's easy to edit</p>
+  </header>
+
+  <main>
+    <section id="content">
+      <p>Edit any of the text below directly in this file. Structure is semantic and small.</p>
+
+      <button id="clickMe">Click me</button>
+      <div id="result" aria-live="polite" style="margin-top:12px; color:#060;"></div>
+
+      <hr>
+
+      <h2>Example form</h2>
+      <form id="sampleForm" onsubmit="return false;">
+        <label>
+          Name:<br>
+          <input type="text" id="name" placeholder="Your name">
+        </label>
+        <br><br>
+        <button type="submit">Say hi</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <small>© 2026 — change this footer text</small>
+  </footer>
+
+  <!-- Minimal inline script: remove or edit as you prefer -->
+  <script>
+    (function () {
+      var btn = document.getElementById('clickMe');
+      var res = document.getElementById('result');
+      var form = document.getElementById('sampleForm');
+      var nameInput = document.getElementById('name');
+
+      // Simple button behavior
+      btn.addEventListener('click', function () {
+        res.textContent = 'Button clicked at ' + new Date().toLocaleTimeString();
+      });
+
+      // Simple form behavior (keeps page from reloading)
+      form.addEventListener('submit', function () {
+        var name = (nameInput.value || '').trim() || 'there';
+        res.textContent = 'Hi, ' + name + '!';
+      });
+    })();
+  </script>
+</body>
+</html>
